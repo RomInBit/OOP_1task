@@ -13,12 +13,7 @@ public class SimpleXmlParser {
             return null;
         }
         SimpleXmlParser parser = new SimpleXmlParser(xml);
-        return parser.parseInternal();
-    }
-
-    private XmlElement parseInternal() {
-        skipWhitespace();
-        return parseElement();
+        return parser.parseElement();
     }
 
     private void skipWhitespace() {
