@@ -7,6 +7,10 @@ public class XmlText implements XmlNode {
         this.text = text;
     }
 
+    public String getText() {
+        return text;
+    }
+
     @Override
     public void format(int indentLevel, StringBuilder sb) {
         sb.append(text.trim());

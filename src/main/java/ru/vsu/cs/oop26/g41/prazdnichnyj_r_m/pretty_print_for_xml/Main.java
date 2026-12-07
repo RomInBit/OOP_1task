@@ -19,8 +19,7 @@ public class Main {
         System.out.println(uglyXml);
 
         // 1. Парсим своим парсером в свое хранилище (дерево классов)
-        SimpleXmlParser parser = new SimpleXmlParser(uglyXml);
-        XmlElement rootElement = parser.parse();
+        XmlElement rootElement = SimpleXmlParser.parse(uglyXml);
 
         // 2. Форматируем результат
         StringBuilder sb = new StringBuilder();

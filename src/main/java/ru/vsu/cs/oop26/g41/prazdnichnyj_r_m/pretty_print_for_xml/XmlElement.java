@@ -1,6 +1,7 @@
 package ru.vsu.cs.oop26.g41.prazdnichnyj_r_m.pretty_print_for_xml;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +13,18 @@ public class XmlElement implements XmlNode {
 
     public XmlElement(String name) {
         this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Map<String, String> getAttributes() {
+        return Collections.unmodifiableMap(attributes);
+    }
+
+    public List<XmlNode> getChildren() {
+        return Collections.unmodifiableList(children);
     }
 
     public void addAttribute(String key, String value) {

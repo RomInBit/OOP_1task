@@ -4,13 +4,20 @@ public class SimpleXmlParser {
     private final String xml;
     private int index = 0;
 
-    public SimpleXmlParser(String xml) {
+    private SimpleXmlParser(String xml) {
         this.xml = xml.trim();
     }
 
-    public XmlElement parse() {
-        skipWhitespace();
+    public static XmlElement parse(String xml) {
+        if (xml == null || xml.trim().isEmpty()) {
+            return null;
+        }
+        SimpleXmlParser parser = new SimpleXmlParser(xml);
+        return parser.parseInternal();
+    }
 
+    private XmlElement parseInternal() {
+        skipWhitespace();
         return parseElement();
     }
 
@@ -56,7 +63,6 @@ public class SimpleXmlParser {
             }
             skipWhitespace();
         }
-
 
         if (index < xml.length() && xml.charAt(index) == '/') {
             index += 2;
